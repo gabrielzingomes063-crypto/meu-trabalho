@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Depósito</title>
+
+<style>
+body{
+font-family:Arial;
+background:#f4f6f9;
+padding:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+max-width:500px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+background:#16a34a;
+color:white;
+border:none;
+padding:12px 20px;
+cursor:pointer;
+}
+
+a{
+display:block;
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<h1>💸 Fazer Depósito</h1>
+
+<label>Valor do Depósito</label>
+
+<input type="number" placeholder="Digite o valor">
+
+<button>Confirmar Depósito</button>
+
+<a href="index.html">⬅ Voltar</a>
+
+</div>
+
+</body>
+</html>
