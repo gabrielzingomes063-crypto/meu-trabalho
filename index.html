@@ -1,161 +1,198 @@
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Collections;
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvestPro</title>
 
-public class StickFightCompleteManager : MonoBehaviour
-{
-    public static StickFightCompleteManager Instance;
-
-    [Header("Match Settings")]
-    [SerializeField] private float roundDuration = 20f;
-    [SerializeField] private GameObject[] weaponPrefabs;
-    [SerializeField] private Transform[] weaponSpawnPoints;
-    [SerializeField] private float weaponSpawnInterval = 10f;
-
-    private bool isMatchOver = false;
-    private float weaponTimer;
-
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-    }
-
-    private void Start()
-    {
-        StartCoroutine(RoundTimerRoutine());
-    }
-
-    private void Update()
-    {
-        weaponTimer += Time.deltaTime;
-        if (weaponTimer >= weaponSpawnInterval)
-        {
-            SpawnWeapon();
-            weaponTimer = 0f;
-        }
-    }
-
-    private IEnumerator RoundTimerRoutine()
-    {
-        yield return new WaitForSeconds(roundDuration);
-        if (!isMatchOver)
-        {
-            RestartLevel();
-        }
-    }
-
-    private void SpawnWeapon()
-    {
-        if (weaponPrefabs.Length == 0 || weaponSpawnPoints.Length == 0) return;
-
-        int randomWeapon = Random.Range(0, weaponPrefabs.Length);
-        int randomPoint = Random.Range(0, weaponSpawnPoints.Length);
-
-        Instantiate(weaponPrefabs[randomWeapon], weaponSpawnPoints[randomPoint].position, Quaternion.identity);
-    }
-
-    public void NotifyPlayerDeath(GameObject deadPlayer)
-    {
-        if (isMatchOver) return;
-        isMatchOver = true;
-        Invoke("RestartLevel", 2f);
-    }
-
-    private void RestartLevel()
-    {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
 }
 
-[RequireComponent(typeof(Rigidbody2D))]
-public class StickPlayerController : MonoBehaviour
-{
-    [SerializeField] private float moveSpeed = 12f;
-    [SerializeField] private float jumpForce = 16f;
-    [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private Rigidbody2D[] bodyParts;
-
-    private Rigidbody2D rb;
-    private float horizontalInput;
-    private bool isGrounded;
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-    }
-
-    private void Update()
-    {
-        horizontalInput = Input.GetAxisRaw("Horizontal");
-        isGrounded = Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
-
-        if ((Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.W)) && isGrounded)
-        {
-            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
-        }
-    }
-
-    private void FixedUpdate()
-    {
-        rb.velocity = new Vector2(horizontalInput * moveSpeed, rb.velocity.y);
-
-        if (horizontalInput != 0)
-        {
-            transform.localScale = new Vector3(Mathf.Sign(horizontalInput), 1, 1);
-        }
-    }
-
-    public void EnableFullRagdoll(bool enable)
-    {
-        foreach (var part in bodyParts)
-        {
-            part.isKinematic = !enable;
-        }
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.relativeVelocity.magnitude > 25f)
-        {
-            EnableFullRagdoll(true);
-            if (StickFightCompleteManager.Instance != null)
-            {
-                StickFightCompleteManager.Instance.NotifyPlayerDeath(gameObject);
-            }
-        }
-    }
+body{
+    background:#f5f7fb;
 }
 
-public class WeaponSystem : MonoBehaviour
-{
-    [SerializeField] private GameObject bulletPrefab;
-    [SerializeField] private Transform firePoint;
-    [SerializeField] private float fireRate = 0.1f;
-    [SerializeField] private float bulletForce = 25f;
-    [SerializeField] private float recoilForce = 5f;
-
-    private float nextFireTime;
-    private Rigidbody2D playerRb;
-
-    private void Start()
-    {
-        playerRb = GetComponentInParent<Rigidbody2D>();
-    }
-
-    public void Shoot()
-    {
-        if (Time.time < nextFireTime) return;
-        nextFireTime = Time.time + fireRate;
-
-        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
-        Rigidbody2D bulletRb = bullet.GetComponent<Rigidbody2D>();
-        bulletRb.AddForce(firePoint.right * bulletForce, ForceMode2D.Impulse);
-
-        if (playerRb != null)
-        {
-            playerRb.AddForce(-firePoint.right * recoilForce, ForceMode2D.Impulse);
-        }
-    }
+.header{
+    background:#0f172a;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1200px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#64748b;
+    margin-bottom:10px;
+}
+
+.value{
+    font-size:28px;
+    color:#16a34a;
+    font-weight:bold;
+}
+
+.actions{
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+    font-size:16px;
+}
+
+.deposito{
+    background:#16a34a;
+}
+
+.saque{
+    background:#dc2626;
+}
+
+.historico{
+    background:#2563eb;
+}
+
+.table{
+    margin-top:30px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#0f172a;
+    color:white;
+}
+
+th,td{
+    padding:15px;
+    text-align:left;
+}
+
+tr:nth-child(even){
+    background:#f1f5f9;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">InvestPro</div>
+    <div>Área do Cliente</div>
+</header>
+
+<div class="container">
+
+<div class="cards">
+
+<div class="card">
+<h3>Saldo Disponível</h3>
+<div class="value">R$ 15.250,00</div>
+</div>
+
+<div class="card">
+<h3>Valor Investido</h3>
+<div class="value">R$ 12.000,00</div>
+</div>
+
+<div class="card">
+<h3>Lucro Acumulado</h3>
+<div class="value">R$ 3.250,00</div>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="deposito">Fazer Depósito</button>
+<button class="saque">Solicitar Saque</button>
+<button class="historico">Ver Histórico</button>
+</div>
+
+<div class="table">
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Operação</th>
+<th>Valor</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td>10/12/2026</td>
+<td>Depósito</td>
+<td>R$ 1.000,00</td>
+<td>Aprovado</td>
+</tr>
+
+<tr>
+<td>09/12/2026</td>
+<td>Saque</td>
+<td>R$ 500,00</td>
+<td>Processando</td>
+</tr>
+
+<tr>
+<td>08/12/2026</td>
+<td>Lucro Diário</td>
+<td>R$ 85,00</td>
+<td>Creditado</td>
+</tr>
+</tbody>
+
+</table>
+</div>
+
+</div>
+
+<script>
+console.log("Sistema carregado");
+</script>
+
+</body>
+</html>
