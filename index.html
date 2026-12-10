@@ -3,32 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InvestPro</title>
+<title>InvestPro - Dashboard</title>
 
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family:'Segoe UI',sans-serif;
 }
 
 body{
-    background:#f5f7fb;
+    background:#f4f7fc;
 }
 
 .header{
-    background:#0f172a;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
     color:white;
-    padding:20px;
+    padding:20px 40px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    box-shadow:0 3px 15px rgba(0,0,0,.15);
 }
 
 .logo{
-    font-size:24px;
-    font-weight:bold;
+    font-size:28px;
+    font-weight:700;
+}
+
+.user{
+    background:rgba(255,255,255,.1);
+    padding:10px 20px;
+    border-radius:10px;
 }
 
 .container{
@@ -39,15 +46,22 @@ body{
 
 .cards{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
     gap:20px;
 }
 
 .card{
     background:white;
-    border-radius:15px;
     padding:25px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    border-left:5px solid #2563eb;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 25px rgba(0,0,0,.15);
 }
 
 .card h3{
@@ -56,9 +70,16 @@ body{
 }
 
 .value{
-    font-size:28px;
-    color:#16a34a;
+    font-size:30px;
     font-weight:bold;
+}
+
+.green{
+    color:#16a34a;
+}
+
+.blue{
+    color:#2563eb;
 }
 
 .actions{
@@ -69,12 +90,19 @@ body{
 }
 
 button{
-    padding:12px 25px;
     border:none;
-    border-radius:8px;
-    cursor:pointer;
     color:white;
-    font-size:16px;
+    padding:14px 25px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
+}
+
+button:hover{
+    transform:translateY(-3px);
 }
 
 .deposito{
@@ -92,9 +120,9 @@ button{
 .table{
     margin-top:30px;
     background:white;
-    border-radius:15px;
-    overflow:hidden;
-    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    border-radius:20px;
+    overflow-x:auto;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
 }
 
 table{
@@ -113,15 +141,32 @@ th,td{
 }
 
 tr:nth-child(even){
-    background:#f1f5f9;
+    background:#f8fafc;
+}
+
+.status-ok{
+    color:green;
+    font-weight:bold;
+}
+
+.status-pendente{
+    color:orange;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#64748b;
 }
 </style>
 </head>
+
 <body>
 
 <header class="header">
-    <div class="logo">InvestPro</div>
-    <div>Área do Cliente</div>
+    <div class="logo">💰 InvestPro</div>
+    <div class="user">Área do Cliente</div>
 </header>
 
 <div class="container">
@@ -129,30 +174,40 @@ tr:nth-child(even){
 <div class="cards">
 
 <div class="card">
-<h3>Saldo Disponível</h3>
-<div class="value">R$ 15.250,00</div>
+    <h3>Saldo Disponível</h3>
+    <div class="value blue">R$ 15.250,00</div>
 </div>
 
 <div class="card">
-<h3>Valor Investido</h3>
-<div class="value">R$ 12.000,00</div>
+    <h3>Valor Investido</h3>
+    <div class="value green">R$ 12.000,00</div>
 </div>
 
 <div class="card">
-<h3>Lucro Acumulado</h3>
-<div class="value">R$ 3.250,00</div>
+    <h3>Lucro Acumulado</h3>
+    <div class="value green">R$ 3.250,00</div>
 </div>
 
 </div>
 
 <div class="actions">
-<button class="deposito">Fazer Depósito</button>
-<button class="saque">Solicitar Saque</button>
-<button class="historico">Ver Histórico</button>
+    <button class="deposito" onclick="location.href='deposito.html'">
+        Fazer Depósito
+    </button>
+
+    <button class="saque" onclick="location.href='saque.html'">
+        Solicitar Saque
+    </button>
+
+    <button class="historico" onclick="location.href='historico.html'">
+        Ver Histórico
+    </button>
 </div>
 
 <div class="table">
+
 <table>
+
 <thead>
 <tr>
 <th>Data</th>
@@ -163,36 +218,16 @@ tr:nth-child(even){
 </thead>
 
 <tbody>
+
 <tr>
 <td>10/12/2026</td>
 <td>Depósito</td>
 <td>R$ 1.000,00</td>
-<td>Aprovado</td>
+<td class="status-ok">Aprovado</td>
 </tr>
 
 <tr>
 <td>09/12/2026</td>
 <td>Saque</td>
 <td>R$ 500,00</td>
-<td>Processando</td>
-</tr>
-
-<tr>
-<td>08/12/2026</td>
-<td>Lucro Diário</td>
-<td>R$ 85,00</td>
-<td>Creditado</td>
-</tr>
-</tbody>
-
-</table>
-</div>
-
-</div>
-
-<script>
-console.log("Sistema carregado");
-</script>
-
-</body>
-</html>
+<td
