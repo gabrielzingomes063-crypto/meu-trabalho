@@ -3,231 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InvestPro - Dashboard</title>
+<title>InvestPro</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Segoe UI',sans-serif;
-}
-
 body{
-    background:#f4f7fc;
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
 }
 
-.header{
-    background:linear-gradient(135deg,#0f172a,#1e293b);
+header{
+    background:#0f172a;
     color:white;
-    padding:20px 40px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 3px 15px rgba(0,0,0,.15);
-}
-
-.logo{
-    font-size:28px;
-    font-weight:700;
-}
-
-.user{
-    background:rgba(255,255,255,.1);
-    padding:10px 20px;
-    border-radius:10px;
+    padding:20px;
+    text-align:center;
 }
 
 .container{
-    max-width:1200px;
-    margin:30px auto;
+    max-width:1000px;
+    margin:auto;
     padding:20px;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:20px;
 }
 
 .card{
     background:white;
-    padding:25px;
-    border-radius:20px;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-    transition:.3s;
-    border-left:5px solid #2563eb;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
 }
 
-.card:hover{
-    transform:translateY(-5px);
-    box-shadow:0 15px 25px rgba(0,0,0,.15);
-}
-
-.card h3{
-    color:#64748b;
-    margin-bottom:10px;
-}
-
-.value{
-    font-size:30px;
-    font-weight:bold;
-}
-
-.green{
-    color:#16a34a;
-}
-
-.blue{
-    color:#2563eb;
-}
-
-.actions{
-    margin-top:30px;
+.botoes{
     display:flex;
-    gap:15px;
+    gap:10px;
     flex-wrap:wrap;
 }
 
 button{
     border:none;
     color:white;
-    padding:14px 25px;
-    border-radius:12px;
+    padding:15px 25px;
+    border-radius:10px;
     cursor:pointer;
-    font-size:15px;
-    font-weight:600;
-    transition:.3s;
-    box-shadow:0 4px 12px rgba(0,0,0,.15);
+    font-size:16px;
 }
 
-button:hover{
-    transform:translateY(-3px);
-}
-
-.deposito{
-    background:#16a34a;
-}
-
-.saque{
-    background:#dc2626;
-}
-
-.historico{
-    background:#2563eb;
-}
-
-.table{
-    margin-top:30px;
-    background:white;
-    border-radius:20px;
-    overflow-x:auto;
-    box-shadow:0 5px 15px rgba(0,0,0,.08);
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#0f172a;
-    color:white;
-}
-
-th,td{
-    padding:15px;
-    text-align:left;
-}
-
-tr:nth-child(even){
-    background:#f8fafc;
-}
-
-.status-ok{
-    color:green;
-    font-weight:bold;
-}
-
-.status-pendente{
-    color:orange;
-    font-weight:bold;
-}
-
-.footer{
-    text-align:center;
-    padding:30px;
-    color:#64748b;
-}
+.deposito{background:#16a34a;}
+.saque{background:#dc2626;}
+.historico{background:#2563eb;}
 </style>
 </head>
 
 <body>
 
-<header class="header">
-    <div class="logo">💰 InvestPro</div>
-    <div class="user">Área do Cliente</div>
+<header>
+<h1>💰 InvestPro</h1>
 </header>
 
 <div class="container">
 
-<div class="cards">
-
 <div class="card">
-    <h3>Saldo Disponível</h3>
-    <div class="value blue">R$ 15.250,00</div>
+<h2>Saldo Disponível</h2>
+<h1>R$ 15.250,00</h1>
 </div>
 
-<div class="card">
-    <h3>Valor Investido</h3>
-    <div class="value green">R$ 12.000,00</div>
+<div class="botoes">
+<button class="deposito" onclick="location.href='deposito.html'">
+Fazer Depósito
+</button>
+
+<button class="saque" onclick="location.href='saque.html'">
+Solicitar Saque
+</button>
+
+<button class="historico" onclick="location.href='historico.html'">
+Ver Histórico
+</button>
 </div>
 
-<div class="card">
-    <h3>Lucro Acumulado</h3>
-    <div class="value green">R$ 3.250,00</div>
 </div>
 
-</div>
-
-<div class="actions">
-    <button class="deposito" onclick="location.href='deposito.html'">
-        Fazer Depósito
-    </button>
-
-    <button class="saque" onclick="location.href='saque.html'">
-        Solicitar Saque
-    </button>
-
-    <button class="historico" onclick="location.href='historico.html'">
-        Ver Histórico
-    </button>
-</div>
-
-<div class="table">
-
-<table>
-
-<thead>
-<tr>
-<th>Data</th>
-<th>Operação</th>
-<th>Valor</th>
-<th>Status</th>
-</tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td>10/12/2026</td>
-<td>Depósito</td>
-<td>R$ 1.000,00</td>
-<td class="status-ok">Aprovado</td>
-</tr>
-
-<tr>
-<td>09/12/2026</td>
-<td>Saque</td>
-<td>R$ 500,00</td>
-<td
+</body>
+</html>
